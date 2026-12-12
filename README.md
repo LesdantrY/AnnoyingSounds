@@ -1,22 +1,22 @@
 # Annoying Sounds
 
-A client-side **Fabric** mod for Minecraft Java **1.21.11** and **26.3**. Install the JAR matching your game version. No server installation is needed.
+A client-side **Fabric** mod for Minecraft Java **1.21.11**, **26.3**, and **26.4**. Install the JAR matching your game version. No server installation is needed.
 
 ## Install
 
-1. Install [Fabric Loader](https://fabricmc.net/use/installer/) **0.19.3 or newer for Minecraft 1.21.11**, or **0.19.5 or newer for Minecraft 26.3**.
+1. Install [Fabric Loader](https://fabricmc.net/use/installer/) **0.19.3 or newer for Minecraft 1.21.11**, **0.19.5 or newer for 26.3**, or **0.20.1 or newer for 26.4**.
 2. Install the matching [Fabric API](https://modrinth.com/mod/fabric-api) version.
 3. Put one `annoying-sounds-<minecraft-version>-1.4.1.jar` from `dist/` in that instance's `mods` folder. Remove the previous version of Annoying Sounds first.
 4. Start Minecraft. Press **J** in-game, or open **Options → Music & Sounds → Annoying Sounds**.
 
-Rebind the shortcut under **Options → Controls → Key Binds → Annoying Sounds**. The default is **J**; Minecraft preserves existing saved bindings, so reset this binding or change it to J when upgrading from a version using N. Minecraft 1.21.11 requires Java 21 or later; 26.3 requires Java 25 or later. Do not install both JARs in one instance.
+Rebind the shortcut under **Options → Controls → Key Binds → Annoying Sounds**. The default is **J**; Minecraft preserves existing saved bindings, so reset this binding or change it to J when upgrading from a version using N. Minecraft 1.21.11 requires Java 21 or later; 26.3 and 26.4 require Java 25 or later. Do not install multiple JARs in one instance.
 
 ## Controls
 
 - Rows show readable names and cumulative counts on the left, with aligned controls on the right. Search matches readable names and technical IDs; hover the toggle to see the exact ID. Clear history resets history without changing sound settings.
 - Each sound has a matching item icon, a green **Enabled** / red **Disabled** button, a **0–200% volume (default 100%)** slider with **< / >** buttons at its ends for exact 1% steps, and a **▶ replay** button.
 - Disabled sounds have locked sliders and arrow buttons. Click **Disabled** to re-enable and edit volume. Setting volume to 0% disables the sound; re-enabling restores its last nonzero volume.
-- Icons use matching registered block/item types and mob spawn eggs where available, with representative category icons for sounds without an exact item. Unknown mod sounds also receive a fallback icon. On 26.3, a musical-note placeholder is shown before joining a world because item components are supplied by the world's registry.
+- Icons use matching registered block/item types and mob spawn eggs where available, with representative category icons for sounds without an exact item. Unknown mod sounds also receive a fallback icon. On 26.3 and 26.4, a musical-note placeholder is shown before joining a world because item components are supplied by the world's registry.
 - **Recent sounds** shows distinct sounds with the most recently played first. Expired sounds remain editable beneath the **Past / expired sounds** divider. Playing a sound again in the world moves it back to the top. The footer time button cycles **10s → 1m → 5m** directly, with no submenu.
 - **All sounds** lists the current resource-pack sound catalog, including modded sounds, and saved rules.
 - **Edited sounds** shows muted sounds and sounds with a volume other than 100%. Re-enabling and restoring 100% removes a sound from this tab.
@@ -43,19 +43,21 @@ On Linux/macOS use `bash ./gradlew build`. Outputs:
 
 - `mc12111/build/libs/annoying-sounds-1.21.11-1.4.1.jar`
 - `mc263/build/libs/annoying-sounds-26.3-1.4.1.jar`
+- `mc264/build/libs/annoying-sounds-26.4-1.4.1.jar`
 
-The shared source uses 1.21.11 Mojang names. `common.gradle` adapts the specific GUI/keybinding API renames for 26.3 into a generated source directory. Each JAR declares an exact Minecraft version dependency; the 1.21.11 JAR is remapped and compiled to Java 21, while the 26.3 JAR uses the unobfuscated game API and Java 25.
+The shared source uses 1.21.11 Mojang names. `common.gradle` adapts the specific GUI/keybinding API renames for 26.3 and 26.4 into a generated source directory. Each JAR declares an exact Minecraft version dependency; the 1.21.11 JAR is remapped and compiled to Java 21, while the 26.3 and 26.4 JARs use the unobfuscated game API and Java 25.
 
-`build` runs standalone history checks for expiry, window selection, muted-event retention, burst limits and clearing on both targets. To launch an isolated development client:
+`build` runs standalone history checks for expiry, window selection, muted-event retention, burst limits and clearing on each target. To launch an isolated development client:
 
 ```powershell
 .\gradlew.bat :mc12111:runClient
 .\gradlew.bat :mc263:runClient
+.\gradlew.bat :mc264:runClient
 ```
 
 Development clients use their module's `run/` directory and do not modify your normal game installation.
 
-For automated menu integration checks and screenshots, run `./gradlew :mc12111:runClient :mc263:runClient -PsmokeTest`. These temporary clients exit automatically. Results are written to each module's `run/smoke-result.txt`; screenshots go into `run/screenshots/`. The test initializer is excluded from normal builds. Always run `build` **without** `-PsmokeTest` to produce release JARs.
+For automated menu integration checks and screenshots, run `./gradlew :mc12111:runClient :mc263:runClient :mc264:runClient -PsmokeTest`. These temporary clients exit automatically. Results are written to each module's `run/smoke-result.txt`; screenshots go into `run/screenshots/`. The test initializer is excluded from normal builds. Always run `build` **without** `-PsmokeTest` to produce release JARs.
 
 ## Manual release checks
 

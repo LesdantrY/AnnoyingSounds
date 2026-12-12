@@ -2,4 +2,4 @@ pluginManagement {
     repositories { maven { url = 'https://maven.fabricmc.net/' }; gradlePluginPortal(); mavenCentral() }
 }
 rootProject.name = 'annoying-sounds'
-include 'mc12111', 'mc263'
+include 'mc12111', 'mc263', 'mc264'

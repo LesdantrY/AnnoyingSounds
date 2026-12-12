@@ -1,6 +1,6 @@
 base { archivesName = "annoying-sounds-${minecraftVersion}" }
-if (minecraftVersion == '26.3') {
-    // Minecraft 26.3 renamed its GUI extraction and key mapping APIs.
+if (minecraftVersion == '26.3' || minecraftVersion == '26.4') {
+    // Minecraft 26.x renamed its GUI extraction and key mapping APIs.
     def adapted = tasks.register('adaptSharedSources', Sync) {
         inputs.file rootProject.file('common.gradle')
         inputs.property 'smokeTest', project.hasProperty('smokeTest')
@@ -8,7 +8,7 @@ if (minecraftVersion == '26.3') {
         if (project.hasProperty('smokeTest')) from rootProject.file('src/smoke/java')
         into layout.buildDirectory.dir('generated/sources/shared')
         filter { String line ->
-            line.replace('client.keybinding.v1.KeyBindingHelper', 'client.keymapping.v1.KeyMappingHelper')
+            def adaptedLine = line.replace('client.keybinding.v1.KeyBindingHelper', 'client.keymapping.v1.KeyMappingHelper')
                 .replace('KeyBindingHelper.registerKeyBinding', 'KeyMappingHelper.registerKeyMapping')
                 .replace('Screens.getButtons(', 'Screens.getWidgets(')
                 .replace('client.setScreen(', 'client.gui.setScreen(')
@@ -28,6 +28,13 @@ if (minecraftVersion == '26.3') {
                 .replace('.drawCenteredString(', '.centeredText(')
                 .replace('.drawString(', '.text(')
                 .replace('.renderItem(', '.item(')
+            if (minecraftVersion == '26.4') {
+                adaptedLine = adaptedLine
+                    .replace('extractBackground(GuiGraphicsExtractor g,int mx,int my,float delta)', 'extractBackground(GuiGraphicsExtractor g)')
+                    .replace('extractRenderState(GuiGraphicsExtractor g,int mx,int my,float delta)', 'extractRenderState(GuiGraphicsExtractor g)')
+                    .replace('super.extractRenderState(g,mx,my,delta)', 'super.extractRenderState(g)')
+            }
+            adaptedLine
         }
     }
     sourceSets.main.java.srcDir(adapted)
